@@ -35,6 +35,11 @@ services:
       HA_TOKEN: "paste-your-long-lived-token"
     volumes:
       - ./hassfleet-connector:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    mem_limit: 512m
+    pids_limit: 100
 ```
 
 Two things are off unless you add them under `environment`:

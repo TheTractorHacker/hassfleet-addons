@@ -28,6 +28,11 @@ The connector only answers a fixed set of requests:
   `notify` services, which often include the names of phones
 - install updates you selected in HassFleet, with a backup first if you chose that
 - look for new versions, and skip a version
+- accept Home Assistant's Marketplace warning, only when a person in HassFleet
+  read it and agreed. It is accepted for the user the connector acts as; with
+  the app that is the Supervisor's user, which other add-ons that use Home
+  Assistant share. Switched off together with **Allow installing updates**
+- say why an update did not install, in Home Assistant's words
 - restart Home Assistant (also in safe mode) or reboot the machine
 - make a backup now
 - send a message with a `notify` service
@@ -40,6 +45,18 @@ The connector only answers a fixed set of requests:
 It cannot control devices, change configuration, call other services or open
 a shell. The connection goes out from this instance to HassFleet over TLS, and
 the connector checks the manager's certificate against the key you pasted.
+
+## The permissions the app asks for
+
+- **Home Assistant API:** to read and act on the list above. The app gets
+  administrator access to Home Assistant for this.
+- **Supervisor API with the `homeassistant` role:** for the processor and
+  memory use of Home Assistant. The Supervisor gives these only to that role
+  or a higher one. The role would also allow changing, updating, stopping and
+  rebuilding Home Assistant through the Supervisor; the connector asks the
+  Supervisor for information only and calls none of those. Everything else it
+  asks the Supervisor (versions, machine, host name, network addresses) needs
+  no special role.
 
 ## Allow opening from HassFleet
 

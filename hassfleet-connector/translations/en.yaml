@@ -8,3 +8,15 @@ configuration:
   allow_opening:
     name: Allow opening from HassFleet
     description: People you trust in HassFleet can open this Home Assistant from there. They still need a login here. Users who may only log in from the local network can log in this way too.
+  allow_restart:
+    name: Allow restart and reboot
+    description: Let people in HassFleet restart Home Assistant, also in safe mode, and reboot this machine.
+  allow_updates:
+    name: Allow installing updates
+    description: Let people in HassFleet install and skip updates on this Home Assistant, and accept its Marketplace warning.
+  allow_notify:
+    name: Allow notifications
+    description: Let HassFleet send its messages through this Home Assistant's notify services.
+  allow_backup:
+    name: Allow making backups
+    description: Let people in HassFleet make a backup on this Home Assistant. Keeping copies of backups has its own switch.
